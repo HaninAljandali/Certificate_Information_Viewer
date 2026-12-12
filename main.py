@@ -23,7 +23,7 @@ class CertificateViewer(tk.Tk):
         self.title(APP_TITLE)
         self.geometry("1080x760")
         self.minsize(860, 620)
-        self.configure(bg="#101827")
+        self.configure(bg="#fdf6f9")
         self.info = None
         self.file_path = None
         self._configure_style()
@@ -34,56 +34,60 @@ class CertificateViewer(tk.Tk):
         style.theme_use("clam")
         style.configure(
             "Treeview",
-            background="#172235",
-            foreground="#e8eef8",
-            fieldbackground="#172235",
+            background="#fff9fc",
+            foreground="#3b1d2b",
+            fieldbackground="#fff9fc",
             rowheight=30,
             borderwidth=0,
         )
         style.configure(
             "Treeview.Heading",
-            background="#26364f",
-            foreground="#ffffff",
+            background="#f3d5e4",
+            foreground="#3b1d2b",
             font=("Segoe UI", 10, "bold"),
             relief="flat",
         )
-        style.map("Treeview", background=[("selected", "#285b83")])
+        style.map(
+            "Treeview",
+            background=[("selected", "#f7bfd8")],
+            foreground=[("selected", "#2b121e")],
+        )
         style.configure("TButton", font=("Segoe UI", 10, "bold"), padding=9)
 
     def _build_ui(self):
-        header = tk.Frame(self, bg="#101827", padx=26, pady=20)
+        header = tk.Frame(self, bg="#fdf6f9", padx=26, pady=20)
         header.pack(fill="x")
         tk.Label(
             header,
             text="CERTIFICATE INSPECTOR",
-            bg="#101827",
-            fg="#64d7c5",
+            bg="#fdf6f9",
+            fg="#c94b7d",
             font=("Segoe UI", 10, "bold"),
         ).pack(anchor="w")
         tk.Label(
             header,
             text=APP_TITLE,
-            bg="#101827",
-            fg="#f4f7fb",
+            bg="#fdf6f9",
+            fg="#3b1d2b",
             font=("Segoe UI", 22, "bold"),
         ).pack(anchor="w", pady=(4, 2))
         tk.Label(
             header,
             text="Read and inspect X.509 certificate fields locally",
-            bg="#101827",
-            fg="#aab8cc",
+            bg="#fdf6f9",
+            fg="#7a5668",
             font=("Segoe UI", 10),
         ).pack(anchor="w")
 
-        actions = tk.Frame(self, bg="#172235", padx=20, pady=14)
+        actions = tk.Frame(self, bg="#fae8f0", padx=20, pady=14)
         actions.pack(fill="x", padx=26)
         tk.Button(
             actions,
             text="Open Certificate",
             command=self.open_certificate,
-            bg="#167d78",
+            bg="#d65a8c",
             fg="white",
-            activebackground="#21978f",
+            activebackground="#bf4677",
             activeforeground="white",
             relief="flat",
             cursor="hand2",
@@ -95,9 +99,9 @@ class CertificateViewer(tk.Tk):
             actions,
             text="Export JSON Report",
             command=self.export_report,
-            bg="#344761",
+            bg="#9d6b99",
             fg="white",
-            activebackground="#425a78",
+            activebackground="#875783",
             activeforeground="white",
             relief="flat",
             cursor="hand2",
@@ -108,53 +112,53 @@ class CertificateViewer(tk.Tk):
         self.file_label = tk.Label(
             actions,
             text="No certificate selected",
-            bg="#172235",
-            fg="#aab8cc",
+            bg="#fae8f0",
+            fg="#6e4b5c",
             font=("Segoe UI", 9),
         )
         self.file_label.pack(side="left", padx=12)
 
-        status_frame = tk.Frame(self, bg="#101827", padx=26, pady=12)
+        status_frame = tk.Frame(self, bg="#fdf6f9", padx=26, pady=12)
         status_frame.pack(fill="x")
         tk.Label(
             status_frame,
             text="CERTIFICATE DATE STATUS",
-            bg="#101827",
-            fg="#8fa2bb",
+            bg="#fdf6f9",
+            fg="#8c6377",
             font=("Segoe UI", 9, "bold"),
         ).pack(anchor="w")
         self.status_label = tk.Label(
             status_frame,
             text="Waiting for a certificate",
-            bg="#101827",
-            fg="#dce6f2",
+            bg="#fdf6f9",
+            fg="#4a2838",
             font=("Segoe UI", 15, "bold"),
         )
         self.status_label.pack(anchor="w", pady=(4, 0))
 
-        body = tk.Frame(self, bg="#101827", padx=26, pady=4)
+        body = tk.Frame(self, bg="#fdf6f9", padx=26, pady=4)
         body.pack(fill="both", expand=True)
-        left = tk.Frame(body, bg="#172235")
+        left = tk.Frame(body, bg="#fff9fc", highlightthickness=1, highlightbackground="#f0cfe0")
         left.pack(side="left", fill="both", expand=True)
 
-        top_bar = tk.Frame(left, bg="#172235")
+        top_bar = tk.Frame(left, bg="#fff9fc")
         top_bar.pack(fill="x", padx=16, pady=(12, 8))
         tk.Label(
             top_bar,
             text="CERTIFICATE DETAILS",
-            bg="#172235",
-            fg="#64d7c5",
+            bg="#fff9fc",
+            fg="#c94b7d",
             font=("Segoe UI", 10, "bold"),
         ).pack(side="left")
         tk.Label(
             top_bar,
             text="Double-click a row to copy its value",
-            bg="#172235",
-            fg="#8fa2bb",
+            bg="#fff9fc",
+            fg="#8c6377",
             font=("Segoe UI", 9),
         ).pack(side="right")
 
-        table_frame = tk.Frame(left, bg="#172235")
+        table_frame = tk.Frame(left, bg="#fff9fc")
         table_frame.pack(fill="both", expand=True, padx=12, pady=(0, 12))
 
         columns = ("field", "value")
@@ -176,20 +180,20 @@ class CertificateViewer(tk.Tk):
 
         self.tree.bind("<Double-1>", self._copy_selected_value)
 
-        footer = tk.Frame(self, bg="#101827", padx=26, pady=12)
+        footer = tk.Frame(self, bg="#fdf6f9", padx=26, pady=12)
         footer.pack(fill="x")
         tk.Label(
             footer,
             text="Security note: date validity alone does not establish certificate trust.",
-            bg="#101827",
-            fg="#f0c674",
+            bg="#fdf6f9",
+            fg="#b84a78",
             font=("Segoe UI", 9, "bold"),
         ).pack(anchor="w")
         tk.Label(
             footer,
             text="All certificate parsing runs locally; no files are sent over the network.",
-            bg="#101827",
-            fg="#8fa2bb",
+            bg="#fdf6f9",
+            fg="#7a5668",
             font=("Segoe UI", 9),
         ).pack(anchor="w", pady=(4, 0))
 
@@ -226,7 +230,7 @@ class CertificateViewer(tk.Tk):
         for key, value in self.info.items():
             self.tree.insert("", "end", values=(key, value))
         status = str(self.info.get("Date Status", "UNKNOWN"))
-        color = "#75d6a0" if status == "WITHIN DATE VALIDITY" else "#ff9a8b"
+        color = "#1f7a4c" if status == "WITHIN DATE VALIDITY" else "#c93b4b"
         self.status_label.config(text=status, fg=color)
 
     def _copy_selected_value(self, _event):
